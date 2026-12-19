@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salle de veille crue · Vallée du fleuve Sénégal</title>
+<meta name="description" content="Rejouez la crue 2024 du fleuve Sénégal, passage radar par passage radar.">
+<meta name="author" content="Souleymane Diouf">
+<meta property="og:title" content="Salle de veille crue · Vallée du fleuve Sénégal">
+<meta property="og:description" content="Rejouez la crue 2024, passage radar par passage radar, de Bakel à Saint-Louis.">
+<meta property="og:image" content="https://nexuxstelar.github.io/crue-fleuve-senegal-2024/captures/og.png">
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="saut" href="#carte">Aller à la carte</a>
+<header>
+  <div>
+    <h1>Salle de veille crue</h1>
+    <p id="lieu">Vallée du fleuve Sénégal</p>
+  </div>
+  <p id="phrase" aria-live="polite"></p>
+</header>
+
+<main>
+  <section id="scene" aria-label="Carte de la crue">
+    <div class="barre">
+      <div class="choix" role="group" aria-label="Année affichée" id="annees"></div>
+      <label class="coche"><input type="checkbox" id="comparer"> Comparer avec <select id="annee2" aria-label="Année de comparaison"></select></label>
+      <label class="coche"><input type="checkbox" id="cultures"> Cultures seulement</label>
+    </div>
+    <div id="cadre">
+      <canvas id="carte" tabindex="0" aria-label="Carte interactive. Cliquez une zone pour l'inspecter, ou utilisez la liste de l'inspecteur."></canvas>
+      <div id="bulle" hidden></div>
+      <div id="attente" hidden><strong>Mesures satellite en attente</strong><span>La carte et le débit simulé sont déjà là. Les points observés s'afficheront ici dès la fin du calcul.</span></div>
+      <ul id="legende"></ul>
+    </div>
+    <div id="rejeu">
+      <button id="jouer" type="button" aria-pressed="false">Rejouer la crue</button>
+      <button id="avant" type="button" aria-label="Passage précédent">‹</button>
+      <button id="apres" type="button" aria-label="Passage suivant">›</button>
+      <output id="date"></output>
+      <canvas id="hydro" tabindex="0" role="slider" aria-label="Date du passage radar" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></canvas>
+      <p id="note-hydro" class="note"></p>
+    </div>
+  </section>
+
+  <aside>
+    <section id="inspecteur" aria-live="polite">
+      <h2 id="i-titre">Inspecteur</h2>
+      <label class="cherche">Choisir une zone <select id="choix-unite"><option value="">Toute la zone</option></select></label>
+      <div id="i-corps"></div>
+    </section>
+    <section id="simulateur">
+      <h2>Et si on mesurait autrement ?</h2>
+      <p class="note">Le bilan dépend de la méthode. Changez un réglage : le chiffre vient des calculs de l'étude, déjà faits pour chaque combinaison.</p>
+      <div id="s-corps"></div>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <p id="liens"></p>
+  <p><a id="csv" href="#" role="button">Télécharger ces données (CSV)</a></p>
+  <details><summary>Méthode et limites</summary>
+    <p>Chaque point est un lieu tiré au hasard, lu à chaque passage du satellite radar Sentinel-1, tous les 12 jours. Un point représente une surface connue : c'est ainsi qu'on passe des points aux hectares, avec une marge d'erreur.</p>
+    <p>L'eau cachée sous une végétation dense échappe en partie au radar. Entre deux passages, l'état de l'eau est estimé. Le débit est simulé par un modèle et non mesuré : il sert à situer la crue dans le temps.</p>
+  </details>
+  <p class="note">Contient des données Copernicus Sentinel modifiées (2017-2024) et des données du service Copernicus de gestion des urgences (GloFAS v4, via Open-Meteo) · Copernicus DEM · JRC Global Surface Water · ESA WorldCover · Esri/Impact Observatory · limites geoBoundaries</p>
+  <p>© 2026 Souleymane Diouf · Projet de recherche indépendant · <a href="https://www.linkedin.com/in/julesdioufsouleymane">LinkedIn</a></p>
+</footer>
+<script src="app.js" type="module"></script>
+</body>
+</html>

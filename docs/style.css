@@ -1,0 +1,81 @@
+/* Identité S01 : papier de carte, bleu fleuve, rouge latérite pour 2024 */
+:root{--papier:#f4f1e9;--feuille:#fffdf8;--encre:#1d2a30;--gris:#566268;--trait:#d5d0c2;--eau:#0b7399;--crue:#b8452a;--ocre:#8a6510}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--encre);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+h1,h2,#phrase,.gros{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+.saut{position:absolute;left:-999px}
+.saut:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:9}
+header{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:end;padding:14px 20px 12px;border-bottom:2px solid var(--encre)}
+h1{font-size:25px;line-height:1.1;margin:0}
+#lieu{margin:2px 0 0;color:var(--gris)}
+#phrase{margin:0;font-size:19px;line-height:1.3;max-width:62ch}
+main{display:grid;grid-template-columns:minmax(0,1fr) 350px}
+#scene{min-width:0;border-right:1px solid var(--trait)}
+aside>section{padding:16px 20px 20px;border-bottom:1px solid var(--trait)}
+h2{font-size:18px;margin:0 0 8px}
+.barre{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:9px 20px}
+.choix{display:flex;flex-wrap:wrap}
+button,select{font:inherit;color:inherit;background:var(--feuille);border:1px solid #a9a594;border-radius:3px;min-height:34px;padding:4px 10px;cursor:pointer}
+.choix button{border-radius:0;margin-left:-1px;font-variant-numeric:tabular-nums}
+.choix button[aria-pressed=true]{background:var(--encre);border-color:var(--encre);color:#fff}
+button:hover{border-color:var(--encre)}
+:focus-visible{outline:3px solid var(--eau);outline-offset:2px}
+button:disabled,select:disabled{opacity:.5;cursor:not-allowed}
+.coche{display:inline-flex;gap:6px;align-items:center;min-height:34px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--eau)}
+#cadre{position:relative;border-block:1px solid var(--trait)}
+#carte{display:block;width:100%;height:min(58vh,640px);cursor:crosshair;touch-action:pan-y}
+#bulle{position:absolute;pointer-events:none;background:var(--encre);color:#fff;padding:5px 9px;border-radius:3px;font-size:13px;max-width:230px;z-index:3}
+#attente{position:absolute;left:16px;top:16px;max-width:300px;background:var(--feuille);border-left:4px solid var(--ocre);padding:10px 14px}
+#attente span{display:block;color:var(--gris);font-size:14px}
+[hidden]{display:none!important}
+#legende{position:absolute;left:16px;bottom:12px;margin:0;padding:8px 12px;list-style:none;background:#fffdf8e6;font-size:13px}
+#legende:empty{display:none}
+#legende i{display:inline-block;width:11px;height:11px;margin-right:7px;vertical-align:-1px}
+#rejeu{display:grid;grid-template-columns:auto auto auto 1fr;gap:8px;align-items:center;padding:10px 20px 14px}
+#jouer{background:var(--crue);border-color:var(--crue);color:#fff;font-weight:600;padding-inline:16px}
+#jouer:disabled{background:#77746a;border-color:#77746a;opacity:1}
+#date{font-family:Georgia,serif;font-size:19px;font-weight:700;padding-left:8px;font-variant-numeric:tabular-nums}
+#hydro{grid-column:1/-1;width:100%;height:124px;cursor:ew-resize;touch-action:none}
+.note{color:var(--gris);font-size:13.5px;margin:4px 0}
+#note-hydro{grid-column:1/-1;margin:0}
+.cherche{display:block;color:var(--gris);font-size:13.5px}
+.cherche select,#s-corps select{display:block;width:100%;margin-top:3px;color:var(--encre);font-size:15px}
+.gros{font-size:34px;line-height:1.1;margin:12px 0 0;font-variant-numeric:tabular-nums}
+.gros small{font:400 15px "Segoe UI",system-ui,sans-serif;color:var(--gris)}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:12px 0 0}
+dt{color:var(--gris)}
+dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.reglages{display:grid;gap:9px;margin-top:8px}
+.reglages label{font-size:13.5px;color:var(--gris)}
+#s-corps canvas{width:100%;height:176px;display:block;margin-top:10px}
+footer{padding:14px 20px 26px;border-top:2px solid var(--encre)}
+footer p{margin:6px 0;max-width:110ch}
+a{color:#075a78}
+details summary{cursor:pointer;min-height:30px}
+aside{display:contents}
+#simulateur{grid-column:1/-1;border-top:1px solid var(--trait);border-bottom:0}
+#s-corps{display:grid;grid-template-columns:minmax(300px,1fr) 2fr;gap:8px 40px}
+.reglages{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 18px}
+.s-reg button{margin-top:6px}
+.retenir{margin:12px 0 0;padding:8px 12px;background:var(--feuille);border-left:4px solid var(--crue);font-size:14.5px}
+h3{font:700 15px Georgia,serif;margin:18px 0 0}
+.rang{list-style:none;margin:6px 0 0;padding:0}
+.rang button{position:relative;display:flex;justify-content:space-between;width:100%;border:0;border-radius:0;background:none;padding:3px 0 7px;text-align:left}
+.rang button[aria-pressed=true] span{font-weight:700}
+.rang small{color:var(--gris)}
+.rang i{position:absolute;left:0;bottom:2px;height:3px;background:var(--crue)}
+#carte{height:auto}
+.gros small{display:block;line-height:1.35;margin-top:4px}
+@media(max-width:900px){
+  #s-corps{grid-template-columns:minmax(0,1fr)}
+  header{grid-template-columns:1fr;gap:8px;padding:12px 14px}
+  #phrase{font-size:17px}
+  main{grid-template-columns:minmax(0,1fr)}
+  #scene{border:0}
+  .barre,#rejeu,aside>section,footer{padding-inline:14px}
+  #legende{position:static;padding:8px 14px}
+  #legende li{display:inline-block;margin-right:14px}
+  button,select,.coche{min-height:42px}
+}

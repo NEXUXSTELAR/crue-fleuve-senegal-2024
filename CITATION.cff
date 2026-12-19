@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Si vous utilisez cette appli ou ses données, merci de la citer ainsi."
+title: "Crue 2024 du fleuve Sénégal : Salle de veille crue"
+type: software
+version: 1.0.0
+date-released: 2026-12-19
+url: "https://nexuxstelar.github.io/crue-fleuve-senegal-2024/"
+repository-code: "https://github.com/NEXUXSTELAR/crue-fleuve-senegal-2024"
+authors:
+  - family-names: Diouf
+    given-names: Souleymane
+    email: "souleymane.diouf.pro@gmail.com"
+    website: "https://www.linkedin.com/in/julesdioufsouleymane"
